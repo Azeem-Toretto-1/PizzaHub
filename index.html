@@ -71,6 +71,12 @@
         <div class="nav_toggle" id="nav-toggle">
           <i class="ri-menu-line"></i>
         </div>
+
+        <!-- Cart Button -->
+        <button class="cart-trigger" id="cart-trigger" aria-label="Open cart">
+          <i class="ri-shopping-bag-3-fill"></i>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
       </nav>
     </header>
 
@@ -351,7 +357,12 @@
             </h3>
             <span class="products_price">$15</span>
 
-            <button class="products_button">
+            <button
+              class="products_button"
+              data-name="Vegetarian Pizza"
+              data-price="15"
+              data-image="assets/img/product-1.png"
+            >
               <i class="ri-shopping-bag-3-fill"></i>
             </button>
           </article>
@@ -369,7 +380,12 @@
             </h3>
             <span class="products_price">$10</span>
 
-            <button class="products_button">
+            <button
+              class="products_button"
+              data-name="Pepperoni Pizza"
+              data-price="10"
+              data-image="assets/img/product-2.png"
+            >
               <i class="ri-shopping-bag-3-fill"></i>
             </button>
           </article>
@@ -387,7 +403,12 @@
             </h3>
             <span class="products_price">$12</span>
 
-            <button class="products_button">
+            <button
+              class="products_button"
+              data-name="Margherita Pizza"
+              data-price="12"
+              data-image="assets/img/product-3.png"
+            >
               <i class="ri-shopping-bag-3-fill"></i>
             </button>
           </article>
@@ -405,7 +426,12 @@
             </h3>
             <span class="products_price">$17</span>
 
-            <button class="products_button">
+            <button
+              class="products_button"
+              data-name="Mushroom Pizza"
+              data-price="17"
+              data-image="assets/img/product-4.png"
+            >
               <i class="ri-shopping-bag-3-fill"></i>
             </button>
           </article>
@@ -423,7 +449,12 @@
             </h3>
             <span class="products_price">$10</span>
 
-            <button class="products_button">
+            <button
+              class="products_button"
+              data-name="Italian Pizza"
+              data-price="10"
+              data-image="assets/img/product-5.png"
+            >
               <i class="ri-shopping-bag-3-fill"></i>
             </button>
           </article>
@@ -523,7 +554,233 @@
           />
         </div>
       </section>
+
+      <!--==================== PIZZA MODAL ====================-->
+      <div class="pizza-modal" id="pizza-modal">
+        <div class="pizza-modal__content">
+          <button class="pizza-modal__close" id="pizza-modal-close">
+            <i class="ri-close-line"></i>
+          </button>
+
+          <div class="pizza-modal__image">
+            <img
+              src="assets/img/product-1.png"
+              alt="Pizza"
+              id="modal-pizza-image"
+            />
+          </div>
+
+          <div class="pizza-modal__data">
+            <span class="pizza-modal__tag">Fresh & Delicious 🍕</span>
+
+            <h2 class="pizza-modal__title" id="modal-pizza-name">
+              Vegetarian Pizza
+            </h2>
+
+            <p class="pizza-modal__description">
+              Fresh ingredients, delicious cheese and a crispy golden crust
+              prepared just for you.
+            </p>
+
+            <span class="pizza-modal__price" id="modal-pizza-price"> $15 </span>
+
+            <div class="pizza-modal__quantity">
+              <span>Quantity</span>
+
+              <div class="quantity-control">
+                <button id="quantity-minus">
+                  <i class="ri-subtract-line"></i>
+                </button>
+
+                <span id="quantity-value">1</span>
+
+                <button id="quantity-plus">
+                  <i class="ri-add-line"></i>
+                </button>
+              </div>
+            </div>
+
+            <button class="pizza-modal__add" id="modal-add-cart">
+              <i class="ri-shopping-bag-3-fill"></i>
+              Add To Cart
+            </button>
+          </div>
+        </div>
+      </div>
     </main>
+
+    <!--==================== CHECKOUT MODAL ====================-->
+    <div class="checkout-modal" id="checkout-modal">
+      <div class="checkout-modal__content">
+        <!-- Close Button -->
+        <button
+          class="checkout-modal__close"
+          id="checkout-modal-close"
+          aria-label="Close checkout"
+        >
+          <i class="ri-close-line"></i>
+        </button>
+
+        <!-- Header -->
+        <div class="checkout-modal__header">
+          <span class="checkout-modal__tag">Almost There 🍕</span>
+
+          <h2 class="checkout-modal__title">Complete Your Order</h2>
+
+          <p class="checkout-modal__description">
+            Enter your details and we'll get your delicious pizza on its way!
+          </p>
+        </div>
+
+        <!-- Checkout Form -->
+        <form class="checkout-form" id="checkout-form">
+          <!-- Full Name -->
+          <div class="checkout-field">
+            <label for="checkout-name">
+              <i class="ri-user-3-line"></i>
+              Full Name
+            </label>
+
+            <input
+              type="text"
+              id="checkout-name"
+              name="name"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <!-- Phone -->
+          <div class="checkout-field">
+            <label for="checkout-phone">
+              <i class="ri-phone-line"></i>
+              Phone Number
+            </label>
+
+            <input
+              type="tel"
+              id="checkout-phone"
+              name="phone"
+              placeholder="Enter your phone number"
+              autocomplete="tel"
+              required
+            />
+          </div>
+
+          <!-- Address -->
+          <div class="checkout-field">
+            <label for="checkout-address">
+              <i class="ri-map-pin-line"></i>
+              Delivery Address
+            </label>
+
+            <textarea
+              id="checkout-address"
+              name="address"
+              placeholder="Enter your complete delivery address"
+              rows="3"
+              autocomplete="street-address"
+              required
+            ></textarea>
+          </div>
+
+          <!-- Order Summary -->
+          <div class="checkout-summary">
+            <div class="checkout-summary__top">
+              <span>Order Summary</span>
+              <i class="ri-shopping-bag-3-line"></i>
+            </div>
+
+            <div
+              class="checkout-summary__items"
+              id="checkout-summary-items"
+            ></div>
+
+            <div class="checkout-summary__total">
+              <span>Total</span>
+              <strong id="checkout-summary-total">$0</strong>
+            </div>
+          </div>
+
+          <!-- Place Order -->
+          <button type="submit" class="checkout-submit" id="checkout-submit">
+            <span>Place Order</span>
+            <i class="ri-arrow-right-line"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!--==================== ORDER SUCCESS MODAL ====================-->
+    <div class="success-modal" id="success-modal">
+      <div class="success-modal__content">
+        <div class="success-modal__icon">
+          <i class="ri-check-line"></i>
+        </div>
+
+        <span class="success-modal__tag"> Order Confirmed 🎉 </span>
+
+        <h2 class="success-modal__title">Pizza Is On Its Way!</h2>
+
+        <p class="success-modal__description">
+          Thank you for your order! Your delicious pizza is being prepared with
+          love and will be delivered soon.
+        </p>
+
+        <div class="success-modal__order">
+          <span>Order Status</span>
+
+          <strong>
+            <i class="ri-checkbox-circle-fill"></i>
+            Confirmed
+          </strong>
+        </div>
+
+        <button class="success-modal__button" id="success-modal-close">
+          Awesome!
+          <i class="ri-emotion-happy-line"></i>
+        </button>
+      </div>
+    </div>
+
+    <!--==================== CONFETTI ====================-->
+    <div class="confetti-container" id="confetti-container"></div>
+
+    <!--==================== CART ====================-->
+    <div class="cart-popover" id="cart-popover">
+      <div class="cart-header">
+        <div>
+          <span class="cart-subtitle">Your Selection</span>
+          <h3 class="cart-title">Pizza Cart 🍕</h3>
+        </div>
+
+        <button class="cart-close" id="cart-close" aria-label="Close cart">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+
+      <div class="cart-items" id="cart-items">
+        <!-- Empty state -->
+        <div class="cart-empty" id="cart-empty">
+          <i class="ri-shopping-bag-3-line"></i>
+          <h4>Your cart is empty</h4>
+          <p>Add a delicious pizza to get started.</p>
+        </div>
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-total">
+          <span>Total</span>
+          <strong id="cart-total">$0</strong>
+        </div>
+
+        <button class="cart-checkout" id="cart-checkout">
+          Checkout
+          <i class="ri-arrow-right-line"></i>
+        </button>
+      </div>
+    </div>
 
     <!--==================== FOOTER ====================-->
     <footer class="footer">
@@ -535,15 +792,27 @@
             <h3 class="footer_title">Social</h3>
 
             <div class="footer_social">
-              <a href="https://www.facebook.com/" target="_blank" class="footer_social-link">
+              <a
+                href="https://www.facebook.com/"
+                target="_blank"
+                class="footer_social-link"
+              >
                 <i class="ri-facebook-circle-fill"></i>
               </a>
 
-              <a href="https://www.instagram.com/" target="_blank" class="footer_social-link">
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                class="footer_social-link"
+              >
                 <i class="ri-instagram-fill"></i>
               </a>
 
-              <a href="https://twitter.com/" target="_blank" class="footer_social-link">
+              <a
+                href="https://twitter.com/"
+                target="_blank"
+                class="footer_social-link"
+              >
                 <i class="ri-twitter-x-fill"></i>
               </a>
             </div>
@@ -553,10 +822,26 @@
             <h3 class="footer_title">Payment Methods</h3>
 
             <div class="footer_pay">
-              <img src="assets/img/footer-card-1.png" alt="footer Card Image" class="footer_pay-img">
-              <img src="assets/img/footer-card-2.png" alt="footer Card Image" class="footer_pay-img">
-              <img src="assets/img/footer-card-3.png" alt="footer Card Image" class="footer_pay-img">
-              <img src="assets/img/footer-card-4.png" alt="footer Card Image" class="footer_pay-img">
+              <img
+                src="assets/img/footer-card-1.png"
+                alt="footer Card Image"
+                class="footer_pay-img"
+              />
+              <img
+                src="assets/img/footer-card-2.png"
+                alt="footer Card Image"
+                class="footer_pay-img"
+              />
+              <img
+                src="assets/img/footer-card-3.png"
+                alt="footer Card Image"
+                class="footer_pay-img"
+              />
+              <img
+                src="assets/img/footer-card-4.png"
+                alt="footer Card Image"
+                class="footer_pay-img"
+              />
             </div>
           </div>
 
@@ -564,8 +849,10 @@
             <h3 class="footer_title">Subscribe For Discounts</h3>
 
             <form action="" class="footer_form">
-              <input type="email" placeholder="Email" class="footer_input">
-              <button type="submit" class="footer_button button">Subscribe</button>
+              <input type="email" placeholder="Email" class="footer_input" />
+              <button type="submit" class="footer_button button">
+                Subscribe
+              </button>
             </form>
           </div>
         </div>
@@ -576,9 +863,7 @@
         <a href="#" class="footer_link">Privacy Policy</a>
       </div>
 
-      <span class="footer_copy">
-        &#169; All Rights Reserved By Azeem ❤️
-      </span>
+      <span class="footer_copy"> &#169; All Rights Reserved By Azeem ❤️ </span>
     </footer>
 
     <!--========== SCROLL UP ==========-->
