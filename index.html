@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--=============== FAVICON ===============-->
+    <link
+      rel="shortcut icon"
+      href="assets/img/favicon.png"
+      type="image/x-icon"
+    />
+
+    <!--=============== REMIXICONS ===============-->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.5.0/remixicon.css"
+    />
+
+    <!--=============== SWIPER CSS ===============-->
+    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css" />
+
+    <!--=============== CSS ===============-->
+    <link rel="stylesheet" href="assets/css/styles.css" />
+
+    <title>Responsive pizza website</title>
+  </head>
+  <body>
+    <!--==================== HEADER ====================-->
+    <header class="header" id="header">
+      <nav class="nav container">
+        <a href="#" class="nav_logo">
+          <img src="assets/img/logo-pizza.svg" alt="Pizza Logo" />
+          Pizza
+        </a>
+
+        <div class="nav_menu" id="nav-menu">
+          <ul class="nav_list">
+            <li>
+              <a href="#home" class="nav_link active-link">Home</a>
+            </li>
+
+            <li>
+              <a href="#about" class="nav_link">About Us</a>
+            </li>
+
+            <li>
+              <a href="#popular" class="nav_link">Popular</a>
+            </li>
+
+            <li>
+              <a href="#recipe" class="nav_link">Recipe</a>
+            </li>
+
+            <li>
+              <a href="#products" class="nav_link">Products</a>
+            </li>
+
+            <li>
+              <a href="#contact" class="nav_link">Contact</a>
+            </li>
+          </ul>
+
+          <!-- Close Button -->
+          <div class="nav_close" id="nav-close">
+            <i class="ri-close-large-line"></i>
+          </div>
+        </div>
+
+        <!-- Toggle Button -->
+        <div class="nav_toggle" id="nav-toggle">
+          <i class="ri-menu-line"></i>
+        </div>
+      </nav>
+    </header>
+
+    <!--==================== MAIN ====================-->
+    <main class="main">
+      <!--==================== HOME ====================-->
+      <section class="home section" id="home">
+        <div class="home_container container grid">
+          <div class="home_data">
+            <h1 class="home_title">
+              Crispy And <br />
+              Delicious Pizzas
+            </h1>
+
+            <p class="home_description">
+              Order the best pizzas to end your hunger and make your family
+              moments more memorable, place your order now.
+            </p>
+
+            <a href="#products" class="button">Order Pizza Now</a>
+
+            <img
+              src="assets/img/sticker-pizza.svg"
+              alt="Pizza Sticker"
+              class="home_sticker-1"
+            />
+            <img
+              src="assets/img/sticker-leaf.svg"
+              alt="Pizza Sticker"
+              class="home_sticker-2"
+            />
+          </div>
+
+          <div class="home_images">
+            <img
+              src="assets/img/home-pizza.png"
+              alt="Pizza Image"
+              class="home_pizza"
+            />
+            <img
+              src="assets/img/home-board.png"
+              alt="Pizza Image"
+              class="home_board"
+            />
+
+            <img
+              src="assets/img/home-leaf-1.png"
+              alt="Pizza Image"
+              class="home_ingredient home_leaf-1"
+            />
+            <img
+              src="assets/img/home-leaf-2.png"
+              alt="Pizza Image"
+              class="home_ingredient home_leaf-2"
+            />
+            <img
+              src="assets/img/home-pepperoni.png"
+              alt="Pizza Image"
+              class="home_ingredient home_pepperoni"
+            />
+            <img
+              src="assets/img/home-mushroom.png"
+              alt="Pizza Image"
+              class="home_ingredient home_mushroom"
+            />
+            <img
+              src="assets/img/home-olive.png"
+              alt="Pizza Image"
+              class="home_ingredient home_olive"
+            />
+            <img
+              src="assets/img/home-tomato.png"
+              alt="Pizza Image"
+              class="home_ingredient home_tomato"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!--==================== ABOUT ====================-->
+      <section class="about section" id="about">
+        <div class="about_container container grid">
+          <div class="about_data">
+            <h2 class="section_title">
+              Learn More About <br />
+              Our History
+            </h2>
+
+            <p class="about_description">
+              The secret to success is the best ingredients to make a better
+              pizza. Today we strive for perfection, just as we have been doing
+              for 15 years when we first opened the pizzeria in Lima - Peru.
+            </p>
+
+            <a href="#popular" class="button">The Best Pizzas</a>
+
+            <img
+              src="assets/img/sticker-cheese.svg"
+              alt="Cheese Sticker"
+              class="about_sticker"
+            />
+          </div>
+
+          <img
+            src="assets/img/about-img.png"
+            alt="About Image"
+            class="about_img"
+          />
+        </div>
+      </section>
+
+      <!--==================== POPULAR ====================-->
+      <section class="popular section" id="popular">
+        <div class="popular_container container grid">
+          <div class="popular_data">
+            <h2 class="section_title">
+              Discover <br />
+              Popular Orders
+            </h2>
+
+            <p class="popular_description">
+              Select the best prepared and delicious flavors. We have collected
+              some popular recipes from around the world for you to choose your
+              favorite.
+            </p>
+          </div>
+
+          <div class="popular_swiper swiper">
+            <img
+              src="assets/img/popular-dish.png"
+              alt="Popular Dish Image"
+              class="popular_dish"
+            />
+
+            <div class="swiper-wrapper">
+              <article class="popular_card swiper-slide">
+                <img
+                  src="assets/img/popular-1.png"
+                  alt="Popular Image"
+                  class="popular_img"
+                />
+                <h3 class="popular_title">Margherita Pizza</h3>
+              </article>
+
+              <article class="popular_card swiper-slide">
+                <img
+                  src="assets/img/popular-2.png"
+                  alt="Popular Image"
+                  class="popular_img"
+                />
+                <h3 class="popular_title">Mushroom Pizza</h3>
+              </article>
+
+              <article class="popular_card swiper-slide">
+                <img
+                  src="assets/img/popular-3.png"
+                  alt="Popular Image"
+                  class="popular_img"
+                />
+                <h3 class="popular_title">Pepperoni Pizza</h3>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--==================== RECIPE ====================-->
+      <section id="recipe" class="recipe section">
+        <h2 class="section_title">
+          Fresh And <br />
+          Natural Ingredients
+        </h2>
+
+        <div class="recipe_container container grid">
+          <div class="recipe_list grid">
+            <div class="recipe_ingredient">
+              <img
+                src="assets/img/recipe-flour.png"
+                alt="Flour Image"
+                class="recipe_image"
+              />
+
+              <div>
+                <h3 class="recipe_name">Flour</h3>
+                <p class="recipe_description">
+                  The best wheat from the field for the best flour.
+                </p>
+              </div>
+            </div>
+
+            <div class="recipe_ingredient">
+              <img
+                src="assets/img/recipe-cheese.png"
+                alt="Cheese Image"
+                class="recipe_image"
+              />
+
+              <div>
+                <h3 class="recipe_name">Cheese</h3>
+                <p class="recipe_description">
+                  Indulge in cheese for a healthy future.
+                </p>
+              </div>
+            </div>
+
+            <div class="recipe_ingredient">
+              <img
+                src="assets/img/recipe-sauces.png"
+                alt="Sauce Image"
+                class="recipe_image"
+              />
+
+              <div>
+                <h3 class="recipe_name">Sauces</h3>
+                <p class="recipe_description">
+                  Add a touch of salsa to your life and it will taste better.
+                </p>
+              </div>
+            </div>
+
+            <div class="recipe_ingredient">
+              <img
+                src="assets/img/recipe-tomato.png"
+                alt="Tomato Image"
+                class="recipe_image"
+              />
+
+              <div>
+                <h3 class="recipe_name">Vegetables</h3>
+                <p class="recipe_description">
+                  Vegetables full of the essence of nature and organic.
+                </p>
+              </div>
+            </div>
+
+            <div class="recipe_ingredient">
+              <img
+                src="assets/img/recipe-meat.png"
+                alt="Meat Image"
+                class="recipe_image"
+              />
+
+              <div>
+                <h3 class="recipe_name">Meats</h3>
+                <p class="recipe_description">
+                  The best fresh meats for your health.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <img
+            src="assets/img/recipe-img.png"
+            alt="Recipe Image"
+            class="recipe_img"
+          />
+        </div>
+      </section>
+
+      <!--==================== PRODUCTS ====================-->
+      <section class="products section" id="products">
+        <h2 class="section_title">
+          The Most <br />
+          Devoured Pizzas
+        </h2>
+
+        <div class="products_container container grid">
+          <article class="products_card">
+            <img
+              src="assets/img/product-1.png"
+              alt="Product Image"
+              class="products_img"
+            />
+
+            <h3 class="products_name">
+              Vegetarian <br />
+              Pizza
+            </h3>
+            <span class="products_price">$15</span>
+
+            <button class="products_button">
+              <i class="ri-shopping-bag-3-fill"></i>
+            </button>
+          </article>
+
+          <article class="products_card">
+            <img
+              src="assets/img/product-2.png"
+              alt="Product Image"
+              class="products_img"
+            />
+
+            <h3 class="products_name">
+              Pepperoni <br />
+              Pizza
+            </h3>
+            <span class="products_price">$10</span>
+
+            <button class="products_button">
+              <i class="ri-shopping-bag-3-fill"></i>
+            </button>
+          </article>
+
+          <article class="products_card">
+            <img
+              src="assets/img/product-3.png"
+              alt="Product Image"
+              class="products_img"
+            />
+
+            <h3 class="products_name">
+              Margherita <br />
+              Pizza
+            </h3>
+            <span class="products_price">$12</span>
+
+            <button class="products_button">
+              <i class="ri-shopping-bag-3-fill"></i>
+            </button>
+          </article>
+
+          <article class="products_card">
+            <img
+              src="assets/img/product-4.png"
+              alt="Product Image"
+              class="products_img"
+            />
+
+            <h3 class="products_name">
+              Mushroom <br />
+              Pizza
+            </h3>
+            <span class="products_price">$17</span>
+
+            <button class="products_button">
+              <i class="ri-shopping-bag-3-fill"></i>
+            </button>
+          </article>
+
+          <article class="products_card">
+            <img
+              src="assets/img/product-5.png"
+              alt="Product Image"
+              class="products_img"
+            />
+
+            <h3 class="products_name">
+              Italian <br />
+              Pizza
+            </h3>
+            <span class="products_price">$10</span>
+
+            <button class="products_button">
+              <i class="ri-shopping-bag-3-fill"></i>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!--==================== CONTACT ====================-->
+      <section class="contact section" id="contact">
+        <div class="contact_container container grid">
+          <div class="contact_data">
+            <h2 class="section_title">Contact Now</h2>
+
+            <div class="contact_info grid">
+              <div>
+                <h3 class="contact_title">Write Us</h3>
+
+                <div class="contact_social">
+                  <a
+                    href="https://api.whatsapp.com/send?phone=51123456789&text=Hello, more information!"
+                    target="_blank"
+                    class="contact_social-link"
+                  >
+                    <i class="ri-whatsapp-fill"></i>
+                  </a>
+
+                  <a
+                    href="https://m.me/Pizza"
+                    target="_blank"
+                    class="contact_social-link"
+                  >
+                    <i class="ri-messenger-fill"></i>
+                  </a>
+
+                  <a
+                    href="https://t.me/telegram"
+                    target="_blank"
+                    class="contact_social-link"
+                  >
+                    <i class="ri-telegram-2-fill"></i>
+                  </a>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="contact_title">Delivery</h3>
+
+                <address class="contact_address">
+                  +00-987-7654-321 <br />
+                  +11-012345
+                </address>
+              </div>
+
+              <div>
+                <h3 class="contact_title">Location</h3>
+
+                <address class="contact_address">
+                  Lima - Sun City - Peru <br />
+                  Av. Moon #4321
+                </address>
+
+                <a
+                  href="https://maps.app.goo.gl/MybjfBoqfngBLW6z6"
+                  target="_blank"
+                  class="contact_map"
+                >
+                  <i class="ri-map-pin-fill"></i>
+                  <span>View On Map</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact_image">
+            <img
+              src="assets/img/contact-img.png"
+              alt="Contact Image"
+              class="contact_img"
+            />
+          </div>
+
+          <img
+            src="assets/img/sticker-tomato.svg"
+            alt="Tomato Image"
+            class="contact_sticker-1"
+          />
+
+          <img
+            src="assets/img/sticker-mushroom.svg"
+            alt="Mushroom Image"
+            class="contact_sticker-2"
+          />
+
+          <img
+            src="assets/img/sticker-onion.svg"
+            alt="Onion Image"
+            class="contact_sticker-3"
+          />
+        </div>
+      </section>
+    </main>
+
+    <!--==================== FOOTER ====================-->
+    <footer class="footer">
+      <div class="footer_container container grid">
+        <a href="#" class="footer_logo">Pizza</a>
+
+        <div class="footer_content grid">
+          <div>
+            <h3 class="footer_title">Social</h3>
+
+            <div class="footer_social">
+              <a href="https://www.facebook.com/" target="_blank" class="footer_social-link">
+                <i class="ri-facebook-circle-fill"></i>
+              </a>
+
+              <a href="https://www.instagram.com/" target="_blank" class="footer_social-link">
+                <i class="ri-instagram-fill"></i>
+              </a>
+
+              <a href="https://twitter.com/" target="_blank" class="footer_social-link">
+                <i class="ri-twitter-x-fill"></i>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="footer_title">Payment Methods</h3>
+
+            <div class="footer_pay">
+              <img src="assets/img/footer-card-1.png" alt="footer Card Image" class="footer_pay-img">
+              <img src="assets/img/footer-card-2.png" alt="footer Card Image" class="footer_pay-img">
+              <img src="assets/img/footer-card-3.png" alt="footer Card Image" class="footer_pay-img">
+              <img src="assets/img/footer-card-4.png" alt="footer Card Image" class="footer_pay-img">
+            </div>
+          </div>
+
+          <div>
+            <h3 class="footer_title">Subscribe For Discounts</h3>
+
+            <form action="" class="footer_form">
+              <input type="email" placeholder="Email" class="footer_input">
+              <button type="submit" class="footer_button button">Subscribe</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer_policy">
+        <a href="#" class="footer_link">Terms & Agreements</a>
+        <a href="#" class="footer_link">Privacy Policy</a>
+      </div>
+
+      <span class="footer_copy">
+        &#169; All Rights Reserved By Azeem ❤️
+      </span>
+    </footer>
+
+    <!--========== SCROLL UP ==========-->
+    <a href="#" class="scrollup" id="scroll-up">
+      <i class="ri-arrow-up-line"></i>
+    </a>
+
+    <!--=============== SCROLLREVEAL ===============-->
+    <script src="assets/js/scrollreveal.min.js"></script>
+
+    <!--=============== SWIPER JS ===============-->
+    <script src="assets/js/swiper-bundle.min.js"></script>
+
+    <!--=============== MAIN JS ===============-->
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
