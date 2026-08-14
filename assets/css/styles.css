@@ -2271,6 +2271,113 @@ img {
   border-radius: 10px;
 }
 
+/*=============== DELIVERY OPTIONS ===============*/
+.delivery-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-top: 0.65rem;
+}
+
+.delivery-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem;
+  border: 1.5px solid rgba(0, 0, 0, 0.08);
+  border-radius: 1rem;
+  cursor: pointer;
+
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.delivery-option:hover {
+  transform: translateY(-2px);
+}
+
+.delivery-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.delivery-option:has(input:checked) {
+  border-color: var(--first-color);
+  background-color: rgba(255, 90, 40, 0.08);
+}
+
+.delivery-option__icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--container-color);
+  color: var(--first-color);
+  font-size: 1.15rem;
+}
+
+.delivery-option__content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.delivery-option__content strong {
+  font-size: 0.82rem;
+}
+
+.delivery-option__content small {
+  font-size: 0.65rem;
+  color: var(--text-color);
+}
+
+.delivery-option__price {
+  margin-left: auto;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/*=============== CHECKOUT SUMMARY ROWS ===============*/
+.checkout-summary__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.7rem;
+  font-size: 0.8rem;
+}
+
+.checkout-summary__row span {
+  color: var(--text-color);
+}
+
+.checkout-summary__row strong {
+  color: var(--title-color);
+}
+
+/*=============== DELIVERY RESPONSIVE ===============*/
+@media screen and (max-width: 480px) {
+  .delivery-options {
+    grid-template-columns: 1fr;
+  }
+
+  .delivery-option {
+    padding: 0.75rem;
+  }
+
+  .delivery-option__icon {
+    width: 35px;
+    height: 35px;
+  }
+}
+
 /*=============== BREAKPOINTS ===============*/
 /* For small devices */
 @media screen and (max-width: 320px) {

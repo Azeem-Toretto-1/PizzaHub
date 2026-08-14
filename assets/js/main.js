@@ -589,7 +589,7 @@ const flyPizzaToCart = () => {
 
   const cartButton = document.getElementById("cart-trigger");
 
-  // Find the product card that belongs to the selected pizza
+  // Find selected pizza's product card
   const productButton = [...productButtons].find(
     (button) =>
       button.dataset.name === selectedPizza.name &&
@@ -601,10 +601,9 @@ const flyPizzaToCart = () => {
     return;
   }
 
-  // Get the actual pizza image inside the product card
-  const productCard = productButton.closest(".products__card");
+  const productCard = productButton.closest(".products_card");
 
-  const productImage = productCard?.querySelector(".products__img");
+  const productImage = productCard?.querySelector(".products_img");
 
   if (!productImage) {
     pizza.remove();
@@ -612,12 +611,15 @@ const flyPizzaToCart = () => {
   }
 
   const start = productImage.getBoundingClientRect();
+
   const end = cartButton.getBoundingClientRect();
 
   const startX = start.left + start.width / 2;
+
   const startY = start.top + start.height / 2;
 
   const endX = end.left + end.width / 2;
+
   const endY = end.top + end.height / 2;
 
   pizza.style.left = `${startX}px`;
@@ -689,6 +691,47 @@ const successModal = document.getElementById("success-modal");
 const successClose = document.getElementById("success-modal-close");
 const checkoutSummaryItems = document.getElementById("checkout-summary-items");
 const checkoutSummaryTotal = document.getElementById("checkout-summary-total");
+const checkoutSummarySubtotal = document.getElementById(
+  "checkout-summary-subtotal",
+);
+const checkoutDeliveryFee = document.getElementById("checkout-delivery-fee");
+const deliveryOptions = document.querySelectorAll(
+  'input[name="delivery-method"]',
+);
+const checkoutAddress = document.getElementById("checkout-address");
+const DELIVERY_FEE = 3;
+
+/*=============== DELIVERY METHOD ===============*/
+const getDeliveryMethod = () => {
+  return (
+    document.querySelector('input[name="delivery-method"]:checked')?.value ||
+    "delivery"
+  );
+};
+
+const updateDeliveryMethod = () => {
+  const method = getDeliveryMethod();
+
+  if (method === "delivery") {
+    checkoutAddress.disabled = false;
+    checkoutAddress.required = true;
+
+    checkoutAddress.placeholder = "Enter your complete delivery address";
+  } else {
+    checkoutAddress.disabled = true;
+    checkoutAddress.required = false;
+
+    checkoutAddress.value = "";
+
+    checkoutAddress.placeholder = "No address required for pickup";
+  }
+
+  updateCheckoutSummary();
+};
+
+deliveryOptions.forEach((option) => {
+  option.addEventListener("change", updateDeliveryMethod);
+});
 
 /*=============== CHECKOUT SUMMARY ===============*/
 const updateCheckoutSummary = () => {
@@ -699,10 +742,14 @@ const updateCheckoutSummary = () => {
       <p>No items in cart.</p>
     `;
 
+    checkoutSummarySubtotal.textContent = "$0";
+    checkoutDeliveryFee.textContent = "$0";
     checkoutSummaryTotal.textContent = "$0";
+
     return;
   }
 
+  /* Render items */
   cart.forEach((item) => {
     const summaryItem = document.createElement("div");
 
@@ -721,7 +768,22 @@ const updateCheckoutSummary = () => {
     checkoutSummaryItems.appendChild(summaryItem);
   });
 
-  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  /* Calculate subtotal */
+  const subtotal = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0,
+  );
+
+  /* Delivery fee */
+  const deliveryFee = getDeliveryMethod() === "delivery" ? DELIVERY_FEE : 0;
+
+  /* Final total */
+  const total = subtotal + deliveryFee;
+
+  checkoutSummarySubtotal.textContent = `$${subtotal}`;
+
+  checkoutDeliveryFee.textContent =
+    deliveryFee === 0 ? "Free" : `$${deliveryFee}`;
 
   checkoutSummaryTotal.textContent = `$${total}`;
 };
@@ -768,8 +830,14 @@ checkoutForm?.addEventListener("submit", (e) => {
     .value.trim();
 
   /* Basic validation */
-  if (!customerName || !customerPhone || !customerAddress) {
-    showCartToast("Please fill in all details!");
+  const deliveryMethod = getDeliveryMethod();
+
+  if (
+    !customerName ||
+    !customerPhone ||
+    (deliveryMethod === "delivery" && !customerAddress)
+  ) {
+    showCartToast("Please fill in all required details!");
     return;
   }
 

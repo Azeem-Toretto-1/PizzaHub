@@ -847,6 +847,51 @@
             />
           </div>
 
+          <!-- Delivery Method -->
+          <div class="checkout-field">
+            <label>
+              <i class="ri-truck-line"></i>
+              Order Type
+            </label>
+
+            <div class="delivery-options">
+              <label class="delivery-option">
+                <input
+                  type="radio"
+                  name="delivery-method"
+                  value="delivery"
+                  checked
+                />
+
+                <span class="delivery-option__icon">
+                  <i class="ri-truck-line"></i>
+                </span>
+
+                <span class="delivery-option__content">
+                  <strong>Delivery</strong>
+                  <small>Delivered to your door</small>
+                </span>
+
+                <span class="delivery-option__price"> +$3 </span>
+              </label>
+
+              <label class="delivery-option">
+                <input type="radio" name="delivery-method" value="pickup" />
+
+                <span class="delivery-option__icon">
+                  <i class="ri-store-2-line"></i>
+                </span>
+
+                <span class="delivery-option__content">
+                  <strong>Pickup</strong>
+                  <small>Pick up from our store</small>
+                </span>
+
+                <span class="delivery-option__price"> Free </span>
+              </label>
+            </div>
+          </div>
+
           <!-- Address -->
           <div class="checkout-field">
             <label for="checkout-address">
@@ -875,6 +920,16 @@
               class="checkout-summary__items"
               id="checkout-summary-items"
             ></div>
+
+            <div class="checkout-summary__row">
+              <span>Subtotal</span>
+              <strong id="checkout-summary-subtotal">$0</strong>
+            </div>
+
+            <div class="checkout-summary__row">
+              <span>Delivery Fee</span>
+              <strong id="checkout-delivery-fee">$3</strong>
+            </div>
 
             <div class="checkout-summary__total">
               <span>Total</span>
