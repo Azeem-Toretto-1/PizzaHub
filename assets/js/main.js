@@ -114,6 +114,114 @@ const quantityPlus = document.getElementById("quantity-plus");
 let selectedPizza = null;
 let quantity = 1;
 
+/* PIZZA CUSTOMIZATION */
+const sizeOptions = document.querySelectorAll('input[name="pizza-size"]');
+
+const crustOptions = document.querySelectorAll('input[name="pizza-crust"]');
+
+const toppingOptions = document.querySelectorAll(
+  '.topping-option input[type="checkbox"]',
+);
+
+let customization = {
+  size: "Small",
+  crust: "Classic",
+  toppings: [],
+  extraPrice: 0,
+};
+
+/* ==================== GET CUSTOMIZATION ==================== */
+const getCustomization = () => {
+  const selectedSize = document.querySelector(
+    'input[name="pizza-size"]:checked',
+  );
+
+  const selectedCrust = document.querySelector(
+    'input[name="pizza-crust"]:checked',
+  );
+
+  const selectedToppings = [...toppingOptions]
+    .filter((input) => input.checked)
+    .map((input) => ({
+      name: input.value,
+      price: Number(input.dataset.price),
+    }));
+
+  const sizePrice = Number(selectedSize?.dataset.price || 0);
+
+  const crustPrice = Number(selectedCrust?.dataset.price || 0);
+
+  const toppingsPrice = selectedToppings.reduce(
+    (total, topping) => total + topping.price,
+    0,
+  );
+
+  return {
+    size: selectedSize?.value || "Small",
+    crust: selectedCrust?.value || "Classic",
+    toppings: selectedToppings,
+    extraPrice: sizePrice + crustPrice + toppingsPrice,
+  };
+};
+
+/* ==================== UPDATE PRICE ==================== */
+const updatePizzaPrice = () => {
+  if (!selectedPizza) return;
+
+  customization = getCustomization();
+
+  const unitPrice = selectedPizza.price + customization.extraPrice;
+
+  const finalPrice = unitPrice * quantity;
+
+  modalPizzaPrice.textContent = `$${finalPrice}`;
+};
+
+/* ==================== RESET CUSTOMIZATION ==================== */
+const resetCustomization = () => {
+  const defaultSize = document.querySelector(
+    'input[name="pizza-size"][value="Small"]',
+  );
+
+  const defaultCrust = document.querySelector(
+    'input[name="pizza-crust"][value="Classic"]',
+  );
+
+  if (defaultSize) {
+    defaultSize.checked = true;
+  }
+
+  if (defaultCrust) {
+    defaultCrust.checked = true;
+  }
+
+  toppingOptions.forEach((input) => {
+    input.checked = false;
+  });
+
+  customization = {
+    size: "Small",
+    crust: "Classic",
+    toppings: [],
+    extraPrice: 0,
+  };
+};
+
+/* ==================== SIZE CHANGE ==================== */
+sizeOptions.forEach((option) => {
+  option.addEventListener("change", updatePizzaPrice);
+});
+
+/* ==================== CRUST CHANGE ==================== */
+crustOptions.forEach((option) => {
+  option.addEventListener("change", updatePizzaPrice);
+});
+
+/* ==================== TOPPING CHANGE ==================== */
+toppingOptions.forEach((option) => {
+  option.addEventListener("change", updatePizzaPrice);
+});
+
 /* Open Modal */
 productButtons.forEach((button) => {
   button.addEventListener("click", () => {
@@ -125,12 +233,13 @@ productButtons.forEach((button) => {
 
     quantity = 1;
     quantityValue.textContent = quantity;
+    resetCustomization();
 
     modalPizzaImage.src = selectedPizza.image;
     modalPizzaImage.alt = selectedPizza.name;
 
     modalPizzaName.textContent = selectedPizza.name;
-    modalPizzaPrice.textContent = `$${selectedPizza.price}`;
+    updatePizzaPrice();
 
     pizzaModal.classList.add("show-modal");
 
@@ -167,9 +276,7 @@ quantityPlus.addEventListener("click", () => {
 
   quantityValue.textContent = quantity;
 
-  if (selectedPizza) {
-    modalPizzaPrice.textContent = `$${selectedPizza.price * quantity}`;
-  }
+  updatePizzaPrice();
 });
 
 /* Quantity Minus */
@@ -179,9 +286,7 @@ quantityMinus.addEventListener("click", () => {
 
     quantityValue.textContent = quantity;
 
-    if (selectedPizza) {
-      modalPizzaPrice.textContent = `$${selectedPizza.price * quantity}`;
-    }
+    updatePizzaPrice();
   }
 });
 
@@ -230,16 +335,36 @@ document.addEventListener("click", (event) => {
 modalAddCart.addEventListener("click", () => {
   if (!selectedPizza) return;
 
-  const existingItem = cart.find((item) => item.name === selectedPizza.name);
+  customization = getCustomization();
+
+  const unitPrice = selectedPizza.price + customization.extraPrice;
+
+  const customizationKey = JSON.stringify({
+    size: customization.size,
+    crust: customization.crust,
+    toppings: customization.toppings.map((topping) => topping.name),
+  });
+
+  const existingItem = cart.find(
+    (item) =>
+      item.name === selectedPizza.name &&
+      item.customizationKey === customizationKey,
+  );
 
   if (existingItem) {
     existingItem.quantity += quantity;
   } else {
     cart.push({
       name: selectedPizza.name,
-      price: selectedPizza.price,
+      price: unitPrice,
       image: selectedPizza.image,
       quantity: quantity,
+
+      size: customization.size,
+      crust: customization.crust,
+      toppings: customization.toppings,
+
+      customizationKey: customizationKey,
     });
   }
 
@@ -288,6 +413,25 @@ const renderCart = () => {
         <h4 class="cart-item__name">
           ${item.name}
         </h4>
+
+      <div class="cart-item__customization">
+
+        <span>
+           ${item.size || "Small"} •
+           ${item.crust || "Classic"}
+        </span>
+
+          ${
+            item.toppings?.length
+              ? `
+          <small>
+          + ${item.toppings.map((t) => t.name).join(", ")}
+         </small>
+                 `
+              : ""
+          }
+
+  </div>
 
         <span class="cart-item__price">
           $${item.price * item.quantity}
@@ -433,7 +577,6 @@ const updateCartTotal = () => {
 updateCart();
 
 /*=============== FLY PIZZA TO CART ===============*/
-
 const flyPizzaToCart = () => {
   if (!selectedPizza) return;
 
@@ -444,10 +587,31 @@ const flyPizzaToCart = () => {
 
   document.body.appendChild(pizza);
 
-  const modalImage = document.getElementById("modal-pizza-image");
   const cartButton = document.getElementById("cart-trigger");
 
-  const start = modalImage.getBoundingClientRect();
+  // Find the product card that belongs to the selected pizza
+  const productButton = [...productButtons].find(
+    (button) =>
+      button.dataset.name === selectedPizza.name &&
+      Number(button.dataset.price) === selectedPizza.price,
+  );
+
+  if (!productButton) {
+    pizza.remove();
+    return;
+  }
+
+  // Get the actual pizza image inside the product card
+  const productCard = productButton.closest(".products__card");
+
+  const productImage = productCard?.querySelector(".products__img");
+
+  if (!productImage) {
+    pizza.remove();
+    return;
+  }
+
+  const start = productImage.getBoundingClientRect();
   const end = cartButton.getBoundingClientRect();
 
   const startX = start.left + start.width / 2;
@@ -471,11 +635,11 @@ const flyPizzaToCart = () => {
     () => {
       pizza.remove();
 
-      cartTrigger.classList.remove("cart-bump");
+      cartButton.classList.remove("cart-bump");
 
-      void cartTrigger.offsetWidth;
+      void cartButton.offsetWidth;
 
-      cartTrigger.classList.add("cart-bump");
+      cartButton.classList.add("cart-bump");
     },
     { once: true },
   );

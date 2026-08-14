@@ -584,6 +584,185 @@
 
             <span class="pizza-modal__price" id="modal-pizza-price"> $15 </span>
 
+            <!-- Pizza Customization -->
+            <div class="pizza-customization">
+              <!-- Size -->
+              <div class="customization-group">
+                <h3 class="customization-title">
+                  <i class="ri-checkbox-blank-circle-line"></i>
+                  Choose Size
+                </h3>
+
+                <div class="customization-options">
+                  <label class="custom-option">
+                    <input
+                      type="radio"
+                      name="pizza-size"
+                      value="Small"
+                      data-price="0"
+                      checked
+                    />
+                    <span class="custom-option__content">
+                      <strong>Small</strong>
+                      <small>10"</small>
+                    </span>
+                    <span class="custom-option__price">+$0</span>
+                  </label>
+
+                  <label class="custom-option">
+                    <input
+                      type="radio"
+                      name="pizza-size"
+                      value="Medium"
+                      data-price="2"
+                    />
+                    <span class="custom-option__content">
+                      <strong>Medium</strong>
+                      <small>12"</small>
+                    </span>
+                    <span class="custom-option__price">+$2</span>
+                  </label>
+
+                  <label class="custom-option">
+                    <input
+                      type="radio"
+                      name="pizza-size"
+                      value="Large"
+                      data-price="4"
+                    />
+                    <span class="custom-option__content">
+                      <strong>Large</strong>
+                      <small>14"</small>
+                    </span>
+                    <span class="custom-option__price">+$4</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Crust -->
+              <div class="customization-group">
+                <h3 class="customization-title">
+                  <i class="ri-restaurant-2-line"></i>
+                  Choose Crust
+                </h3>
+
+                <div class="customization-options">
+                  <label class="custom-option">
+                    <input
+                      type="radio"
+                      name="pizza-crust"
+                      value="Classic"
+                      data-price="0"
+                      checked
+                    />
+                    <span class="custom-option__content">
+                      <strong>Classic</strong>
+                      <small>Traditional crust</small>
+                    </span>
+                    <span class="custom-option__price">+$0</span>
+                  </label>
+
+                  <label class="custom-option">
+                    <input
+                      type="radio"
+                      name="pizza-crust"
+                      value="Thin"
+                      data-price="1"
+                    />
+                    <span class="custom-option__content">
+                      <strong>Thin</strong>
+                      <small>Light & crispy</small>
+                    </span>
+                    <span class="custom-option__price">+$1</span>
+                  </label>
+
+                  <label class="custom-option">
+                    <input
+                      type="radio"
+                      name="pizza-crust"
+                      value="Cheese Burst"
+                      data-price="2"
+                    />
+                    <span class="custom-option__content">
+                      <strong>Cheese Burst</strong>
+                      <small>Extra cheesy</small>
+                    </span>
+                    <span class="custom-option__price">+$2</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Extra Toppings -->
+              <div class="customization-group">
+                <h3 class="customization-title">
+                  <i class="ri-add-circle-line"></i>
+                  Extra Toppings
+                </h3>
+
+                <div class="toppings-grid">
+                  <label class="topping-option">
+                    <input
+                      type="checkbox"
+                      value="Extra Cheese"
+                      data-price="1"
+                    />
+
+                    <span class="topping-option__content">
+                      <i class="ri-cheese-line"></i>
+                      <span>
+                        <strong>Extra Cheese</strong>
+                        <small>+$1</small>
+                      </span>
+                    </span>
+
+                    <i class="ri-check-line topping-check"></i>
+                  </label>
+
+                  <label class="topping-option">
+                    <input type="checkbox" value="Pepperoni" data-price="2" />
+
+                    <span class="topping-option__content">
+                      <i class="ri-restaurant-line"></i>
+                      <span>
+                        <strong>Pepperoni</strong>
+                        <small>+$2</small>
+                      </span>
+                    </span>
+
+                    <i class="ri-check-line topping-check"></i>
+                  </label>
+
+                  <label class="topping-option">
+                    <input type="checkbox" value="Mushrooms" data-price="1" />
+
+                    <span class="topping-option__content">
+                      <i class="ri-leaf-line"></i>
+                      <span>
+                        <strong>Mushrooms</strong>
+                        <small>+$1</small>
+                      </span>
+                    </span>
+
+                    <i class="ri-check-line topping-check"></i>
+                  </label>
+
+                  <label class="topping-option">
+                    <input type="checkbox" value="Olives" data-price="1" />
+
+                    <span class="topping-option__content">
+                      <i class="ri-circle-line"></i>
+                      <span>
+                        <strong>Olives</strong>
+                        <small>+$1</small>
+                      </span>
+                    </span>
+
+                    <i class="ri-check-line topping-check"></i>
+                  </label>
+                </div>
+              </div>
+            </div>
+
             <div class="pizza-modal__quantity">
               <span>Quantity</span>
 
