@@ -3,14 +3,114 @@ const navMenu = document.getElementById("nav-menu"),
   navToggle = document.getElementById("nav-toggle"),
   navClose = document.getElementById("nav-close");
 
-/* Show menu */
+/*=============== SOUND EFFECTS ===============*/
+
+let audioContext;
+
+const getAudioContext = () => {
+  if (!audioContext) {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  }
+
+  if (audioContext.state === "suspended") {
+    audioContext.resume();
+  }
+
+  return audioContext;
+};
+
+const playSound = (type) => {
+  const ctx = getAudioContext();
+
+  const oscillator = ctx.createOscillator();
+  const gain = ctx.createGain();
+
+  oscillator.connect(gain);
+  gain.connect(ctx.destination);
+
+  const now = ctx.currentTime;
+
+  if (type === "add") {
+    oscillator.type = "sine";
+
+    oscillator.frequency.setValueAtTime(520, now);
+    oscillator.frequency.exponentialRampToValueAtTime(760, now + 0.12);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.12, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+
+    oscillator.start(now);
+    oscillator.stop(now + 0.16);
+  }
+
+  if (type === "remove") {
+    oscillator.type = "sine";
+
+    oscillator.frequency.setValueAtTime(420, now);
+    oscillator.frequency.exponentialRampToValueAtTime(180, now + 0.12);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.08, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.15);
+
+    oscillator.start(now);
+    oscillator.stop(now + 0.15);
+  }
+
+  if (type === "success") {
+    oscillator.type = "sine";
+
+    oscillator.frequency.setValueAtTime(523, now);
+    oscillator.frequency.setValueAtTime(659, now + 0.12);
+    oscillator.frequency.setValueAtTime(784, now + 0.24);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.12, now + 0.02);
+    gain.gain.setValueAtTime(0.12, now + 0.32);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
+
+    oscillator.start(now);
+    oscillator.stop(now + 0.4);
+  }
+
+  if (type === "quantity-plus") {
+    oscillator.type = "sine";
+
+    oscillator.frequency.setValueAtTime(620, now);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.07, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+
+    oscillator.start(now);
+    oscillator.stop(now + 0.08);
+  }
+
+  if (type === "quantity-minus") {
+    oscillator.type = "sine";
+
+    oscillator.frequency.setValueAtTime(380, now);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.07, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+
+    oscillator.start(now);
+    oscillator.stop(now + 0.08);
+  }
+};
+
+/*=============== SHOW MENU ===============*/
+
 if (navToggle) {
   navToggle.addEventListener("click", () => {
     navMenu.classList.add("show-menu");
   });
 }
 
-/* Hide menu */
+/*=============== HIDE MENU ===============*/
+
 if (navClose) {
   navClose.addEventListener("click", () => {
     navMenu.classList.remove("show-menu");
@@ -18,26 +118,29 @@ if (navClose) {
 }
 
 /*=============== REMOVE MENU MOBILE ===============*/
+
 const navLink = document.querySelectorAll(".nav_link");
 
 const linkAction = () => {
-  const navMenu = document.getElementById("nav-menu");
-  // When we click on each nav_link, we remove the show-menu class
   navMenu.classList.remove("show-menu");
 };
+
 navLink.forEach((n) => n.addEventListener("click", linkAction));
 
 /*=============== ADD SHADOW HEADER ===============*/
+
 const shadowHeader = () => {
   const header = document.getElementById("header");
 
-  this.scrollY >= 50
+  window.scrollY >= 50
     ? header.classList.add("shadow-header")
     : header.classList.remove("shadow-header");
 };
+
 window.addEventListener("scroll", shadowHeader);
 
 /*=============== SWIPER POPULAR ===============*/
+
 const swiperPopular = new Swiper(".popular_swiper", {
   loop: true,
   grabCursor: true,
@@ -46,27 +149,34 @@ const swiperPopular = new Swiper(".popular_swiper", {
 });
 
 /*=============== SHOW SCROLL UP ===============*/
+
 const scrollUp = () => {
   const scrollUp = document.getElementById("scroll-up");
-  this.scrollY >= 350
+
+  window.scrollY >= 350
     ? scrollUp.classList.add("show-scroll")
     : scrollUp.classList.remove("show-scroll");
 };
+
 window.addEventListener("scroll", scrollUp);
 
 /*=============== SCROLL SECTIONS ACTIVE LINK ===============*/
+
 const sections = document.querySelectorAll(".section[id]");
 
 const scrollActive = () => {
   const scrollDown = window.scrollY;
 
   sections.forEach((current) => {
-    const sectionHeight = current.offsetHeight,
-      sectionTop = current.offsetTop - 58,
-      sectionId = current.getAttribute("id"),
-      sectionsClass = document.querySelector(
-        ".nav_menu a[href *=" + sectionId + "]",
-      );
+    const sectionHeight = current.offsetHeight;
+    const sectionTop = current.offsetTop - 58;
+    const sectionId = current.getAttribute("id");
+
+    const sectionsClass = document.querySelector(
+      `.nav_menu a[href*="${sectionId}"]`,
+    );
+
+    if (!sectionsClass) return;
 
     if (scrollDown > sectionTop && scrollDown <= sectionTop + sectionHeight) {
       sectionsClass.classList.add("active-link");
@@ -75,29 +185,49 @@ const scrollActive = () => {
     }
   });
 };
+
 window.addEventListener("scroll", scrollActive);
 
 /*=============== SCROLL REVEAL ANIMATION ===============*/
+
 const sr = ScrollReveal({
   origin: "top",
   distance: "60px",
   duration: 2500,
   delay: 300,
-  // reset: true,
 });
 
 sr.reveal(`.home_data, .popular_container, .footer`);
-sr.reveal(`.home_board`, { delay: 700, distance: "100px", origin: "right" });
+
+sr.reveal(`.home_board`, {
+  delay: 700,
+  distance: "100px",
+  origin: "right",
+});
+
 sr.reveal(`.home_pizza`, {
   delay: 1400,
   distance: "100px",
   origin: "bottom",
   rotate: { z: -90 },
 });
-sr.reveal(`.home_ingredient`, { delay: 2000, interval: 100 });
-sr.reveal(`.about_data, .recipe_list, .contact_data`, { origin: "right" });
-sr.reveal(`.about_img, .recipe_img, .contact_image`, { origin: "left" });
-sr.reveal(`.products_card`, { interval: 200 });
+
+sr.reveal(`.home_ingredient`, {
+  delay: 2000,
+  interval: 100,
+});
+
+sr.reveal(`.about_data, .recipe_list, .contact_data`, {
+  origin: "right",
+});
+
+sr.reveal(`.about_img, .recipe_img, .contact_image`, {
+  origin: "left",
+});
+
+sr.reveal(`.products_card`, {
+  interval: 200,
+});
 
 /*=============== PIZZA DETAIL MODAL ===============*/
 
@@ -106,7 +236,9 @@ const pizzaModalClose = document.getElementById("pizza-modal-close");
 const modalPizzaImage = document.getElementById("modal-pizza-image");
 const modalPizzaName = document.getElementById("modal-pizza-name");
 const modalPizzaPrice = document.getElementById("modal-pizza-price");
+
 const productButtons = document.querySelectorAll(".products_button");
+
 const quantityValue = document.getElementById("quantity-value");
 const quantityMinus = document.getElementById("quantity-minus");
 const quantityPlus = document.getElementById("quantity-plus");
@@ -114,7 +246,8 @@ const quantityPlus = document.getElementById("quantity-plus");
 let selectedPizza = null;
 let quantity = 1;
 
-/* PIZZA CUSTOMIZATION */
+/*=============== PIZZA CUSTOMIZATION ===============*/
+
 const sizeOptions = document.querySelectorAll('input[name="pizza-size"]');
 
 const crustOptions = document.querySelectorAll('input[name="pizza-crust"]');
@@ -130,7 +263,8 @@ let customization = {
   extraPrice: 0,
 };
 
-/* ==================== GET CUSTOMIZATION ==================== */
+/*=============== GET CUSTOMIZATION ===============*/
+
 const getCustomization = () => {
   const selectedSize = document.querySelector(
     'input[name="pizza-size"]:checked',
@@ -148,7 +282,6 @@ const getCustomization = () => {
     }));
 
   const sizePrice = Number(selectedSize?.dataset.price || 0);
-
   const crustPrice = Number(selectedCrust?.dataset.price || 0);
 
   const toppingsPrice = selectedToppings.reduce(
@@ -164,20 +297,21 @@ const getCustomization = () => {
   };
 };
 
-/* ==================== UPDATE PRICE ==================== */
+/*=============== UPDATE PRICE ===============*/
+
 const updatePizzaPrice = () => {
   if (!selectedPizza) return;
 
   customization = getCustomization();
 
   const unitPrice = selectedPizza.price + customization.extraPrice;
-
   const finalPrice = unitPrice * quantity;
 
   modalPizzaPrice.textContent = `$${finalPrice}`;
 };
 
-/* ==================== RESET CUSTOMIZATION ==================== */
+/*=============== RESET CUSTOMIZATION ===============*/
+
 const resetCustomization = () => {
   const defaultSize = document.querySelector(
     'input[name="pizza-size"][value="Small"]',
@@ -207,22 +341,22 @@ const resetCustomization = () => {
   };
 };
 
-/* ==================== SIZE CHANGE ==================== */
+/*=============== CUSTOMIZATION EVENTS ===============*/
+
 sizeOptions.forEach((option) => {
   option.addEventListener("change", updatePizzaPrice);
 });
 
-/* ==================== CRUST CHANGE ==================== */
 crustOptions.forEach((option) => {
   option.addEventListener("change", updatePizzaPrice);
 });
 
-/* ==================== TOPPING CHANGE ==================== */
 toppingOptions.forEach((option) => {
   option.addEventListener("change", updatePizzaPrice);
 });
 
-/* Open Modal */
+/*=============== OPEN PIZZA MODAL ===============*/
+
 productButtons.forEach((button) => {
   button.addEventListener("click", () => {
     selectedPizza = {
@@ -232,13 +366,16 @@ productButtons.forEach((button) => {
     };
 
     quantity = 1;
+
     quantityValue.textContent = quantity;
+
     resetCustomization();
 
     modalPizzaImage.src = selectedPizza.image;
     modalPizzaImage.alt = selectedPizza.name;
 
     modalPizzaName.textContent = selectedPizza.name;
+
     updatePizzaPrice();
 
     pizzaModal.classList.add("show-modal");
@@ -247,42 +384,38 @@ productButtons.forEach((button) => {
   });
 });
 
-/* Close Modal */
+/*=============== CLOSE PIZZA MODAL ===============*/
+
 const closePizzaModal = () => {
   pizzaModal.classList.remove("show-modal");
-
   document.body.style.overflow = "";
 };
 
 pizzaModalClose.addEventListener("click", closePizzaModal);
 
-/* Close when clicking outside */
 pizzaModal.addEventListener("click", (event) => {
   if (event.target === pizzaModal) {
     closePizzaModal();
   }
 });
 
-/* Close with Escape */
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    closePizzaModal();
-  }
-});
+/*=============== QUANTITY MODAL ===============*/
 
-/* Quantity Plus */
 quantityPlus.addEventListener("click", () => {
   quantity++;
+
+  playSound("quantity-plus");
 
   quantityValue.textContent = quantity;
 
   updatePizzaPrice();
 });
 
-/* Quantity Minus */
 quantityMinus.addEventListener("click", () => {
   if (quantity > 1) {
     quantity--;
+
+    playSound("quantity-minus");
 
     quantityValue.textContent = quantity;
 
@@ -291,6 +424,7 @@ quantityMinus.addEventListener("click", () => {
 });
 
 /*=============== CART SYSTEM ===============*/
+
 const cartTrigger = document.getElementById("cart-trigger");
 const cartPopover = document.getElementById("cart-popover");
 const cartClose = document.getElementById("cart-close");
@@ -300,14 +434,16 @@ const cartEmpty = document.getElementById("cart-empty");
 const cartTotal = document.getElementById("cart-total");
 const modalAddCart = document.getElementById("modal-add-cart");
 
-/* Cart State */
+/*=============== CART STATE ===============*/
+
 let cart = JSON.parse(localStorage.getItem("pizzaCart")) || [];
 
 const saveCart = () => {
   localStorage.setItem("pizzaCart", JSON.stringify(cart));
 };
 
-/* Open / Close Cart */
+/*=============== OPEN / CLOSE CART ===============*/
+
 cartTrigger.addEventListener("click", (event) => {
   event.stopPropagation();
 
@@ -318,7 +454,6 @@ cartClose.addEventListener("click", () => {
   cartPopover.classList.remove("show-cart");
 });
 
-/* Close cart when clicking outside */
 document.addEventListener("click", (event) => {
   if (
     cartPopover.classList.contains("show-cart") &&
@@ -329,9 +464,8 @@ document.addEventListener("click", (event) => {
   }
 });
 
-/* Add Product To Cart */
+/*=============== ADD TO CART ===============*/
 
-/*=============== ADD TO CART ANIMATION ===============*/
 modalAddCart.addEventListener("click", () => {
   if (!selectedPizza) return;
 
@@ -358,13 +492,13 @@ modalAddCart.addEventListener("click", () => {
       name: selectedPizza.name,
       price: unitPrice,
       image: selectedPizza.image,
-      quantity: quantity,
+      quantity,
 
       size: customization.size,
       crust: customization.crust,
       toppings: customization.toppings,
 
-      customizationKey: customizationKey,
+      customizationKey,
     });
   }
 
@@ -372,23 +506,48 @@ modalAddCart.addEventListener("click", () => {
 
   flyPizzaToCart();
 
+  playSound("add");
+
   closePizzaModal();
 
   showCartToast(`${selectedPizza.name} added to cart!`);
 });
 
-/* Update Cart */
+/*=============== UPDATE CART ===============*/
+
 const updateCart = () => {
   renderCart();
-
   updateCartCount();
-
   updateCartTotal();
-
   saveCart();
 };
 
-/* Render Cart */
+/*=============== REMOVE CART ITEM ===============*/
+
+const removeCartItem = (index, cartItem) => {
+  const removedPizza = cart[index];
+
+  if (!removedPizza) return;
+
+  cartItem.classList.add("removing");
+
+  setTimeout(() => {
+    const currentPizza = cart[index];
+
+    if (!currentPizza) return;
+
+    cart.splice(index, 1);
+
+    updateCart();
+
+    playSound("remove");
+
+    showCartToast(`${removedPizza.name} removed from cart`);
+  }, 400);
+};
+
+/*=============== RENDER CART ===============*/
+
 const renderCart = () => {
   cartItems.innerHTML = "";
 
@@ -414,31 +573,27 @@ const renderCart = () => {
           ${item.name}
         </h4>
 
-      <div class="cart-item__customization">
-
-        <span>
-           ${item.size || "Small"} •
-           ${item.crust || "Classic"}
-        </span>
+        <div class="cart-item__customization">
+          <span>
+            ${item.size || "Small"} • ${item.crust || "Classic"}
+          </span>
 
           ${
             item.toppings?.length
               ? `
-          <small>
-          + ${item.toppings.map((t) => t.name).join(", ")}
-         </small>
-                 `
+                <small>
+                  + ${item.toppings.map((t) => t.name).join(", ")}
+                </small>
+              `
               : ""
           }
-
-  </div>
+        </div>
 
         <span class="cart-item__price">
           $${item.price * item.quantity}
         </span>
 
         <div class="cart-item__quantity">
-
           <button
             class="cart-minus"
             data-index="${index}"
@@ -456,7 +611,6 @@ const renderCart = () => {
           >
             <i class="ri-add-line"></i>
           </button>
-
         </div>
       </div>
 
@@ -472,8 +626,8 @@ const renderCart = () => {
     cartItems.appendChild(cartItem);
   });
 
-  /* Quantity Minus */
-  /* Quantity Minus */
+  /*=============== QUANTITY MINUS ===============*/
+
   document.querySelectorAll(".cart-minus").forEach((button) => {
     button.addEventListener("click", (event) => {
       event.stopPropagation();
@@ -483,9 +637,10 @@ const renderCart = () => {
 
       if (!item) return;
 
-      /* Normal quantity decrease */
       if (item.quantity > 1) {
         item.quantity--;
+
+        playSound("quantity-minus");
 
         updateCart();
 
@@ -494,26 +649,12 @@ const renderCart = () => {
         return;
       }
 
-      /* Remove item when quantity reaches 0 */
-      const cartItem = button.closest(".cart-item");
-
-      cartItem.classList.add("removing");
-
-      setTimeout(() => {
-        const removedPizza = cart[index];
-
-        if (!removedPizza) return;
-
-        cart.splice(index, 1);
-
-        updateCart();
-
-        showCartToast(`${removedPizza.name} removed from cart`);
-      }, 400);
+      removeCartItem(index, button.closest(".cart-item"));
     });
   });
 
   /*=============== QUANTITY PLUS ===============*/
+
   document.querySelectorAll(".cart-plus").forEach((button) => {
     button.addEventListener("click", (event) => {
       event.stopPropagation();
@@ -524,36 +665,28 @@ const renderCart = () => {
 
       cart[index].quantity++;
 
+      playSound("quantity-plus");
+
       updateCart();
     });
   });
 
   /*=============== REMOVE ITEM ===============*/
+
   document.querySelectorAll(".cart-item__remove").forEach((button) => {
     button.addEventListener("click", (event) => {
       event.stopPropagation();
 
       const index = Number(button.dataset.index);
-      const removedPizza = cart[index];
-
-      if (!removedPizza) return;
-
       const cartItem = button.closest(".cart-item");
 
-      cartItem.classList.add("removing");
-
-      setTimeout(() => {
-        cart.splice(index, 1);
-
-        updateCart();
-
-        showCartToast(`${removedPizza.name} removed from cart`);
-      }, 400);
+      removeCartItem(index, cartItem);
     });
   });
 };
 
-/* Cart Count */
+/*=============== CART COUNT ===============*/
+
 const updateCartCount = () => {
   const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
 
@@ -566,17 +699,20 @@ const updateCartCount = () => {
   }
 };
 
-/* Cart Total */
+/*=============== CART TOTAL ===============*/
+
 const updateCartTotal = () => {
   const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   cartTotal.textContent = `$${total}`;
 };
 
-/* Initial State */
+/*=============== INITIAL CART STATE ===============*/
+
 updateCart();
 
 /*=============== FLY PIZZA TO CART ===============*/
+
 const flyPizzaToCart = () => {
   if (!selectedPizza) return;
 
@@ -589,7 +725,6 @@ const flyPizzaToCart = () => {
 
   const cartButton = document.getElementById("cart-trigger");
 
-  // Find selected pizza's product card
   const productButton = [...productButtons].find(
     (button) =>
       button.dataset.name === selectedPizza.name &&
@@ -602,7 +737,6 @@ const flyPizzaToCart = () => {
   }
 
   const productCard = productButton.closest(".products_card");
-
   const productImage = productCard?.querySelector(".products_img");
 
   if (!productImage) {
@@ -611,15 +745,12 @@ const flyPizzaToCart = () => {
   }
 
   const start = productImage.getBoundingClientRect();
-
   const end = cartButton.getBoundingClientRect();
 
   const startX = start.left + start.width / 2;
-
   const startY = start.top + start.height / 2;
 
   const endX = end.left + end.width / 2;
-
   const endY = end.top + end.height / 2;
 
   pizza.style.left = `${startX}px`;
@@ -648,6 +779,7 @@ const flyPizzaToCart = () => {
 };
 
 /*=============== CART TOAST ===============*/
+
 const showCartToast = (message) => {
   const existingToast = document.querySelector(".cart-toast");
 
@@ -666,7 +798,6 @@ const showCartToast = (message) => {
 
   document.body.appendChild(toast);
 
-  // Force browser to recognize initial state
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
       toast.classList.add("show-toast");
@@ -682,26 +813,36 @@ const showCartToast = (message) => {
   }, 2500);
 };
 
-//=============== CHECKOUT SYSTEM ===============//
+/*=============== CHECKOUT SYSTEM ===============*/
+
 const checkoutBtn = document.getElementById("cart-checkout");
 const checkoutModal = document.getElementById("checkout-modal");
 const checkoutClose = document.getElementById("checkout-modal-close");
 const checkoutForm = document.getElementById("checkout-form");
+
 const successModal = document.getElementById("success-modal");
 const successClose = document.getElementById("success-modal-close");
+
 const checkoutSummaryItems = document.getElementById("checkout-summary-items");
+
 const checkoutSummaryTotal = document.getElementById("checkout-summary-total");
+
 const checkoutSummarySubtotal = document.getElementById(
   "checkout-summary-subtotal",
 );
+
 const checkoutDeliveryFee = document.getElementById("checkout-delivery-fee");
+
 const deliveryOptions = document.querySelectorAll(
   'input[name="delivery-method"]',
 );
+
 const checkoutAddress = document.getElementById("checkout-address");
+
 const DELIVERY_FEE = 3;
 
 /*=============== DELIVERY METHOD ===============*/
+
 const getDeliveryMethod = () => {
   return (
     document.querySelector('input[name="delivery-method"]:checked')?.value ||
@@ -734,6 +875,7 @@ deliveryOptions.forEach((option) => {
 });
 
 /*=============== CHECKOUT SUMMARY ===============*/
+
 const updateCheckoutSummary = () => {
   checkoutSummaryItems.innerHTML = "";
 
@@ -749,7 +891,6 @@ const updateCheckoutSummary = () => {
     return;
   }
 
-  /* Render items */
   cart.forEach((item) => {
     const summaryItem = document.createElement("div");
 
@@ -768,16 +909,13 @@ const updateCheckoutSummary = () => {
     checkoutSummaryItems.appendChild(summaryItem);
   });
 
-  /* Calculate subtotal */
   const subtotal = cart.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0,
   );
 
-  /* Delivery fee */
   const deliveryFee = getDeliveryMethod() === "delivery" ? DELIVERY_FEE : 0;
 
-  /* Final total */
   const total = subtotal + deliveryFee;
 
   checkoutSummarySubtotal.textContent = `$${subtotal}`;
@@ -789,6 +927,7 @@ const updateCheckoutSummary = () => {
 };
 
 /*=============== OPEN CHECKOUT ===============*/
+
 checkoutBtn?.addEventListener("click", () => {
   if (cart.length === 0) {
     showCartToast("Your cart is empty!");
@@ -803,6 +942,7 @@ checkoutBtn?.addEventListener("click", () => {
 });
 
 /*=============== CLOSE CHECKOUT ===============*/
+
 const closeCheckoutModal = () => {
   checkoutModal.classList.remove("show-checkout");
 
@@ -812,6 +952,7 @@ const closeCheckoutModal = () => {
 checkoutClose?.addEventListener("click", closeCheckoutModal);
 
 /*=============== CHECKOUT FORM ===============*/
+
 checkoutForm?.addEventListener("submit", (e) => {
   e.preventDefault();
 
@@ -820,7 +961,6 @@ checkoutForm?.addEventListener("submit", (e) => {
     return;
   }
 
-  /* Get customer details */
   const customerName = document.getElementById("checkout-name").value.trim();
 
   const customerPhone = document.getElementById("checkout-phone").value.trim();
@@ -829,7 +969,6 @@ checkoutForm?.addEventListener("submit", (e) => {
     .getElementById("checkout-address")
     .value.trim();
 
-  /* Basic validation */
   const deliveryMethod = getDeliveryMethod();
 
   if (
@@ -841,16 +980,14 @@ checkoutForm?.addEventListener("submit", (e) => {
     return;
   }
 
-  /* Close checkout */
   closeCheckoutModal();
 
-  /* Show success modal */
+  playSound("success");
+
   successModal.classList.add("show-success");
 
-  /* Confetti 🎉 */
   createConfetti();
 
-  /* Clear cart */
   cart = [];
 
   saveCart();
@@ -861,11 +998,11 @@ checkoutForm?.addEventListener("submit", (e) => {
 
   updateCartTotal();
 
-  /* Reset form */
   checkoutForm.reset();
 });
 
 /*=============== CLOSE SUCCESS MODAL ===============*/
+
 const closeSuccessModal = () => {
   successModal.classList.remove("show-success");
 
@@ -875,6 +1012,7 @@ const closeSuccessModal = () => {
 successClose?.addEventListener("click", closeSuccessModal);
 
 /*=============== CLICK OUTSIDE MODALS ===============*/
+
 checkoutModal?.addEventListener("click", (e) => {
   if (e.target === checkoutModal) {
     closeCheckoutModal();
@@ -888,14 +1026,17 @@ successModal?.addEventListener("click", (e) => {
 });
 
 /*=============== ESCAPE KEY ===============*/
+
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
+    closePizzaModal();
     closeCheckoutModal();
     closeSuccessModal();
   }
 });
 
 /*=============== CONFETTI ===============*/
+
 function createConfetti() {
   const confettiCount = 100;
 
