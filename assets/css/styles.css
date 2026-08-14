@@ -2378,6 +2378,28 @@ img {
   }
 }
 
+.products__rating {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.products__stars {
+  display: flex;
+  gap: 0.1rem;
+}
+
+.products__stars i {
+  color: #f5b301;
+  font-size: 0.8rem;
+}
+
+.products__rating span {
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
 /*=============== BREAKPOINTS ===============*/
 /* For small devices */
 @media screen and (max-width: 320px) {
